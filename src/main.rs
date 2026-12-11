@@ -1,5 +1,6 @@
 use crate::common::day::*;
 use crate::days::day1::*;
+use crate::days::day2::*;
 use clap::Parser;
 use clap::ValueEnum;
 use day_runner::{DayRun, DayRunner};
@@ -48,6 +49,7 @@ impl DayFactory {
     fn new() -> Self {
         let mut days: [Option<Box<dyn Day>>; 12] = [const { None }; 12];
         days[0] = Some(Box::new(Day1));
+        days[1] = Some(Box::new(Day2));
         DayFactory { days }
     }
     fn get_day_instance(&self, day_arg: DayArg) -> &Option<Box<dyn Day>> {
